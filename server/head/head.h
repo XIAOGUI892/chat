@@ -45,37 +45,13 @@ public:
         
     };
 
-    class MyTask:public Task{
-        public:
-            using TaskFunc = function<void(int sfd,struct sockaddr_in cin)>;
-            MyTask(int sfd,struct sockaddr_in cin,TaskFunc func)
-                :func_(func)
-                ,sfd(sfd)
-                ,cin(cin)
-            { }
-            
-            Any run(){
-                func_(sfd,cin);
-                return "";
-            }
-        private:
-            TaskFunc func_;
-            int sfd;
-            struct sockaddr_in cin;
 
-    };
-
-    void setMode(PoolMode mode){
-        pool.setMode(mode);
-    }
     void run();
     Server(const char* ip,int port);
     ~Server();
     void errLog(const char *msg);
-    void handlerClient(int sfd,struct sockaddr_in cin);
     void broadCast(MSG msg,int exclude);
 private:
-    ThreadPool pool;
     mutex mtx;
     unordered_map<int, Client>clients;
     int sfd;

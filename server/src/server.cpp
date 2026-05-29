@@ -94,6 +94,7 @@ void Server::run(){
         }
 
     }
+    close(sfd);
 
 }
 
