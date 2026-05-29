@@ -28,7 +28,7 @@ void Server::run(){
                 perror("accept error");
                 return;
             }
-            FD_SET(newfd,&tempfds);
+            FD_SET(newfd,&readfds);
             cin_arr[newfd] = cin;
             if(maxfd < newfd){
                 maxfd = newfd;
